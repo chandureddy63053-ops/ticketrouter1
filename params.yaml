@@ -1,6 +1,19 @@
+
 data:
   source: sample
   top_queues: 6
   language: en
   test_size: 0.34
+  seed: 42
+
+features:
+  ngrams: 2
+  min_count: 2
+  buckets: 200000
+
+train:
+  dim: 10
+  epochs: 5
+  lr: 0.5
+  batch_size: 32
   seed: 42
