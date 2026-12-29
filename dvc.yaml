@@ -41,3 +41,15 @@ stages:
     outs:
       - metrics/per_queue.txt:
           cache: false
+  gate:
+    cmd: python -m src.gate
+    deps:
+      - src/gate.py
+      - metrics/eval.json
+      - metrics/baseline.json
+      - models/config.json
+    params:
+      - gate
+    outs:
+      - metrics/gate.json:
+          cache: false
