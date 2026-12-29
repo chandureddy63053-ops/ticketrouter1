@@ -1,6 +1,6 @@
 
 data:
-  source: sample
+  source: tickets
   top_queues: 6
   language: en
   test_size: 0.34

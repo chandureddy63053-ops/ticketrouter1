@@ -28,3 +28,16 @@ stages:
     - train
     outs:
     - models
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - src/predictor.py
+      - models
+      - data/prepared
+    metrics:
+      - metrics/eval.json:
+          cache: false
+    outs:
+      - metrics/per_queue.txt:
+          cache: false

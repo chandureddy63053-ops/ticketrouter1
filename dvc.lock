@@ -14,7 +14,7 @@ stages:
     params:
       params.yaml:
         data:
-          source: sample
+          source: tickets
           top_queues: 6
           language: en
           test_size: 0.34
@@ -22,6 +22,91 @@ stages:
     outs:
     - path: data/prepared
       hash: md5
-      md5: 68981db41721e5c1151c9168348bfc01.dir
-      size: 1270
+      md5: 6d22174ab5078fd4d1604d381137c882.dir
+      size: 9275385
       nfiles: 2
+  baseline:
+    cmd: python -m src.baseline
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: 6d22174ab5078fd4d1604d381137c882.dir
+      size: 9275385
+      nfiles: 2
+    - path: src/baseline.py
+      hash: md5
+      md5: c7cd7c1cf1a890100d8ad938c6c94103
+      size: 1355
+    outs:
+    - path: metrics/baseline.json
+      hash: md5
+      md5: 6b8ebe10b8639e9f33432c401feadb1a
+      size: 109
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: 6d22174ab5078fd4d1604d381137c882.dir
+      size: 9275385
+      nfiles: 2
+    - path: src/features.py
+      hash: md5
+      md5: 78d9a64c5e21f24f0b457d130b439371
+      size: 1755
+    - path: src/model.py
+      hash: md5
+      md5: 77e694620e3f56af324f32b8eaea7889
+      size: 922
+    - path: src/train.py
+      hash: md5
+      md5: 42e3e7af00da320cdfe4bd3e320b902f
+      size: 4876
+    params:
+      params.yaml:
+        features:
+          ngrams: 2
+          min_count: 2
+          buckets: 200000
+        train:
+          dim: 10
+          epochs: 5
+          lr: 0.5
+          batch_size: 32
+          seed: 42
+    outs:
+    - path: models
+      hash: md5
+      md5: f99314ebe4c27e600f9e04665dd2cacd.dir
+      size: 16440819
+      nfiles: 4
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: 6d22174ab5078fd4d1604d381137c882.dir
+      size: 9275385
+      nfiles: 2
+    - path: models
+      hash: md5
+      md5: f99314ebe4c27e600f9e04665dd2cacd.dir
+      size: 16440819
+      nfiles: 4
+    - path: src/evaluate.py
+      hash: md5
+      md5: 1c7598867dd24ffc73d856b116fae362
+      size: 1193
+    - path: src/predictor.py
+      hash: md5
+      md5: 395df075567ff75e0e105c3615e13384
+      size: 1442
+    outs:
+    - path: metrics/eval.json
+      hash: md5
+      md5: 1f678d9c7788ad06587a522b9e45c678
+      size: 130
+    - path: metrics/per_queue.txt
+      hash: md5
+      md5: 7d7acd67d74338d604986ff7d4550c22
+      size: 632
