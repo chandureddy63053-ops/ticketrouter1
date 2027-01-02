@@ -31,7 +31,7 @@ jobs:
       - name: Pipeline on sample data
         run: |
           sed -i 's/^[[:space:]]*source: [a-z_]*/  source: sample/' params.yaml
-          dvc repro --force
+          dvc repro evaluate --force
 
       - name: API tests against the trained model
         run: pytest -q tests/test_api.py
