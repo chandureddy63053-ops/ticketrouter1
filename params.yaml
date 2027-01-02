@@ -13,7 +13,7 @@ features:
 
 train:
   dim: 10
-  epochs: 10
+  epochs: 20
   lr: 0.5
   batch_size: 32
   seed: 42

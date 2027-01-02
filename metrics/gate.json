@@ -1,7 +1,7 @@
 {
   "passed": false,
   "checks": {
-    "accuracy 0.555 >= floor 0.8": false,
-    "accuracy 0.555 >= baseline 0.548 - 0.03": true
+    "accuracy 0.615 >= floor 0.8": false,
+    "accuracy 0.615 >= baseline 0.548 - 0.03": true
   }
 }
