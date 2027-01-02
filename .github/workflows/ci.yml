@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-train-gate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check src app monitoring tests deploy scripts
+
+      - name: Unit tests
+        run: pytest -q tests/test_features_model.py
+
+      - name: Pipeline on sample data
+        run: |
+          sed -i 's/^[[:space:]]*source: [a-z_]*/  source: sample/' params.yaml
+          dvc repro --force
+
+      - name: API tests against the trained model
+        run: pytest -q tests/test_api.py
+
+      - name: Show metrics
+        run: dvc metrics show
+
+      - name: Build the serving image
+        run: docker build -t ticketrouter:ci .
+
+      - name: Smoke test the container
+        run: |
+          docker run -d -p 7860:7860 --name tr ticketrouter:ci
+          for i in $(seq 1 30); do curl -sf localhost:7860/health && break; sleep 2; done
+          curl -sf -X POST localhost:7860/predict \
+            -H 'Content-Type: application/json' \
+            -d '{"subject":"Refund","body":"I was charged twice"}'

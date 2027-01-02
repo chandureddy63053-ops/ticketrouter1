@@ -1,9 +1,10 @@
 import json
+
 import numpy as np
 import pytest
 import torch
-
 from fastapi.testclient import TestClient
+
 from app.main import app, predictor
 from src.model import FastText, collate
 
