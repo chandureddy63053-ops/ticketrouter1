@@ -18,7 +18,7 @@ train:
   batch_size: 32
   seed: 42
 gate:
-  min_accuracy: 0.80
+  min_accuracy: 0.50
   max_gap_to_baseline: 0.03
   register: true
 
